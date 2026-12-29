@@ -247,14 +247,10 @@ impl AppState {
 
     fn dark_mode_view(&self) -> Element<'_, AppMsg> {
         padded_control(
-            mouse_area(
-                row::with_capacity(3)
-                    .align_y(Alignment::Center)
-                    .push(text(fl!("dark_mode")))
-                    .push(horizontal())
-                    .push(toggler(self.theme_mode_config.is_dark).on_toggle(AppMsg::SetDarkMode)),
-            )
-            .on_press(AppMsg::SetDarkMode(!self.theme_mode_config.is_dark)),
+            toggler(self.theme_mode_config.is_dark)
+                .label(fl!("dark_mode"))
+                .width(Length::Fill)
+                .on_toggle(AppMsg::SetDarkMode),
         )
         .into()
     }
